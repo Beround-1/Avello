@@ -19,12 +19,14 @@ static class Program
     static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
-        bool test = args.Contains("--smoke") || args.Contains("--bench") || args.Contains("--startup-check") || args.Contains("--frames");
+        string? link = args.Length == 2 && args[0] == "--url" ? args[1] : null;
+        bool test = link == null && (args.Contains("--smoke") || args.Contains("--bench") || args.Contains("--startup-check") || args.Contains("--frames"));
         string instance = @"Local\Avello_Desktop" + (test ? "_test" : "");
         using var mutex = new Mutex(true, instance, out bool first);
         using var wake = new EventWaitHandle(false, EventResetMode.AutoReset, instance + "_show", out bool canWake);
         if (!first)
         {
+            if (link != null && Browser.SendLink(link)) return;
             if (!canWake) wake.Set();
             else MessageBox.Show("Закройте окно предыдущей версии Avello и повторите запуск.", "Avello");
             return;
@@ -43,8 +45,19 @@ static class Program
                 try { browser.BeginInvoke(browser.ShowExisting); }
                 catch (InvalidOperationException) { }
             }, null, Timeout.Infinite, false);
+            if (!test)
+            {
+                _ = browser.Listen(link);
+                _ = Updates.Watch();
+            }
             Application.Run(browser);
             listener.Unregister(null);
+            if (!test)
+            {
+                wake.Dispose();
+                mutex.Dispose();
+                Updates.InstallOnExit();
+            }
         }
         catch (Exception ex) { MessageBox.Show(ex.Message, "Avello"); }
     }

@@ -218,6 +218,7 @@ sealed partial class Browser : Form
             PublishDownloads();
             ShieldState();
             SelectTab(selected ?? tabs[Math.Clamp(prefs.active, 0, tabs.Count - 1)]);
+            OpenLinks();
             if (test && !checkingStartup) _ = Environment.GetCommandLineArgs().Contains("--frames") ? FrameTest() :
                 Environment.GetCommandLineArgs().Contains("--bench") ? Benchmark() : Smoke();
             return;

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avello — скачать браузер для Windows</title>
+<meta name="description" content="Скачать Avello для Windows 10 и 11 x64. Семь пейзажей, виджеты и встроенная блокировка рекламы.">
+<link rel="icon" href="avello.png">
+<style>
+@font-face{font-family:Manrope;src:url(Manrope.ttf);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#080f1e;color:#f4f8ff;font:16px/1.6 Manrope,Segoe UI,sans-serif}
+header,main,footer{width:min(1160px,90%);margin:auto}
+header,nav,header a,.actions,footer{display:flex;align-items:center;gap:22px}
+header,footer{justify-content:space-between;padding:25px 0}
+header a:first-child{font-size:24px;font-weight:800;gap:10px;letter-spacing:-1px}
+header img{width:37px}
+a{color:inherit;text-decoration:none}
+nav,footer,summary{font-size:15px;font-weight:650}
+nav a:hover,footer a:hover{color:#87eaff}
+.hero{display:grid;grid-template-columns:38% 62%;align-items:center;margin:70px 0 92px}
+h1{font-size:clamp(58px,6.9vw,105px);line-height:1;letter-spacing:-.068em;margin:0}
+p{color:#bdcbe0;max-width:34em}
+.intro p{font-size:clamp(17px,1.6vw,21px);max-width:18em;margin:24px 0 32px}
+.cta{display:inline-flex;align-items:center;gap:13px;background:#94f5e8;color:#041828;padding:16px 24px;border-radius:15px;font-weight:800;transition:background .2s}
+.cta:hover{background:white}
+small{display:block;margin-top:12px;color:#a9bbd5}
+figure{margin:0;position:relative;isolation:isolate}
+figure:before{position:absolute;content:"";inset:8% 4%;background:#176796;filter:blur(85px);opacity:.6;z-index:-1}
+figure img{width:100%;display:block;border:1px solid #ffffff38;box-shadow:0 18px 58px #0007;border-radius:14px}
+.actions{margin-top:18px;justify-content:center;gap:16px;flex-wrap:wrap}
+button{display:flex;align-items:center;gap:7px;background:none;color:#c0cce0;font:inherit;font-size:14px;border:0;border-bottom:2px solid transparent;cursor:pointer;padding:5px 0}
+button:before{content:"";width:13px;height:13px;border-radius:100%;background:var(--tone)}
+button[aria-pressed=true]{color:white;border-color:var(--tone)}
+section{border-top:1px solid #ffffff24;display:grid;grid-template-columns:38% 62%;padding:38px 0}
+h2{margin:0;letter-spacing:-1px;font-size:28px}
+details{border-bottom:1px solid #ffffff20;padding:17px 0}
+details:first-child{padding-top:5px}
+summary{cursor:pointer;font-size:18px}
+details a{text-decoration:underline}
+code{overflow-wrap:anywhere;color:#9ce8f4}
+footer{color:#adbed9;font-size:13px;flex-wrap:wrap}
+@media(max-width:850px){.hero,section{display:block}.hero{margin:36px 0 54px}.intro{text-align:center}.intro p{margin:20px auto 25px;max-width:27em}figure{margin-top:36px}h2{margin-bottom:20px}nav a:first-child{display:none}header{padding:18px 0}.actions{gap:10px}button{font-size:13px}summary{font-size:16px}figure:before{filter:blur(35px)}}
+</style>
+<header><a href="./"><img alt="" src="avello.png">Avello</a><nav><a href="#themes">Темы</a><a href="#help">Как установить</a></nav></header>
+<main>
+<div class="hero">
+<div class="intro"><h1>Avello</h1>
+<p>Браузер с семью пейзажами, виджетами и встроенной блокировкой рекламы.</p>
+<a class="cta" href="releases/VERSION/AvelloSetup.exe" download><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3.5 8.5 2.4V9H1zm9-1.3L19 1v8h-9zM1 10.5h7.5v7L1 16.4zm9 0h9V19l-9-1.3z"/></svg>Скачать для Windows</a>
+<small>Windows 10 и 11 · x64 · SIZE МиБ · vVERSION</small></div>
+<figure id="themes"><img id="screen" src="normal.jpg" alt="Стартовая страница Avello · Сумерки">
+<figcaption class="actions">
+<button style="--tone:#ffaa89" data-image="normal" aria-pressed="true">Сумерки</button>
+<button style="--tone:#ffabd9" data-image="sakura" aria-pressed="false">Сакура</button>
+<button style="--tone:#899fff" data-image="midnight" aria-pressed="false">Полночь</button>
+</figcaption></figure>
+</div>
+<section id="help"><h2>Как установить</h2><div>
+<details open><summary>Первый запуск</summary><p>Скачайте AvelloSetup.exe и откройте его. Установщик добавит ярлыки на рабочий стол и в меню «Пуск». Если Microsoft Edge WebView2 отсутствует, установщик загрузит его через интернет. Вход в GitHub не нужен.</p></details>
+<details><summary>Как сделать Avello основным браузером?</summary><p>На последнем экране установки отметьте пункт открытия настроек Windows. В разделе «Приложения по умолчанию» выберите Avello для ссылок HTTP и HTTPS.</p></details>
+<details><summary>Почему Windows может показать предупреждение?</summary><p>Установщик пока без подписи издателя. Сравните SHA-256 скачанного файла с контрольной суммой через PowerShell. При несовпадении не запускайте файл.</p><code>Get-FileHash .\AvelloSetup.exe -Algorithm SHA256</code><p>SHA-256</p><code>HASH</code></details>
+<details><summary>Как обновить или удалить браузер?</summary><p>Установленная версия автоматически проверяет обновления и применяет их после закрытия. Удалить Avello можно через «Параметры → Приложения» в Windows. Личный профиль остаётся в %LOCALAPPDATA%\Avello\Profile.</p></details>
+</div></section></main>
+<footer><span>Avello для Windows</span><a href="releases/VERSION/SHA256SUMS.txt">Контрольные суммы</a><a href="OFL.txt">Лицензия шрифта</a></footer>
+<script>
+const choices=document.querySelectorAll('button'),screenImage=document.querySelector('#screen');
+choices.forEach(button=>button.onclick=()=>{
+ choices.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ screenImage.src=button.dataset.image+'.jpg';
+ screenImage.alt='Стартовая страница Avello · '+button.textContent;
+});
+</script>
+</html>
