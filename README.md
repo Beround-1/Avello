@@ -6,6 +6,8 @@
 
 **Браузер для Windows, который можно настроить под себя**
 
+Разработчик Avello — [Beround](https://github.com/Beround-1)
+
 **[⬇ Скачать для Windows x64](https://anisolo.online/avello/)**　·　**[Исходный код · ZIP](https://github.com/Beround-1/Avello/releases/latest/download/Avello-source.zip)**
 
 [Первый запуск](#download) · [Посмотреть темы](#gallery) · [Настроить браузер](docs/GUIDE.md) · [Собрать из исходников](docs/BUILD.md)
