@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="ui/avello.png" width="112" alt="">
+
 # Avello
 
 **Браузер для Windows, который можно настроить под себя**
@@ -24,7 +26,7 @@
 
 Для запуска нужен компьютер с Windows 10 или 11 на процессоре x64. Устанавливать .NET отдельно не нужно. Если в Windows отсутствует [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section), Avello предложит скачать установщик Microsoft. Установите компонент и снова откройте браузер.
 
-> Файл версии 1.0.0 не подписан цифровой подписью издателя. Windows может показать предупреждение. Скачивайте файлы со страницы релиза и сверяйте контрольные суммы с [SHA256SUMS.txt](https://github.com/Beround-1/Avello/releases/latest/download/SHA256SUMS.txt).
+> Файл версии 1.0.1 не подписан цифровой подписью издателя. Windows может показать предупреждение. Скачивайте файлы со страницы релиза и сверяйте контрольные суммы с [SHA256SUMS.txt](https://github.com/Beround-1/Avello/releases/latest/download/SHA256SUMS.txt).
 
 <details>
 <summary>Как проверить скачанный файл</summary>

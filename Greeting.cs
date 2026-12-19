@@ -40,6 +40,13 @@ sealed class Greeting : Control
     readonly bool motion,preview;
     readonly Color tint;
     Bitmap? landscape;
+    readonly Bitmap mark = LoadMark();
+    static Bitmap LoadMark()
+    {
+        using var stream = Program.Resource("avello.png");
+        using var image = Image.FromStream(stream);
+        return new Bitmap(image);
+    }
     bool complete,skipped;
     float size;
     PointF origin;
@@ -109,30 +116,21 @@ sealed class Greeting : Control
         using var frame=BufferedGraphicsManager.Current.Allocate(e.Graphics,clip);
         var g=frame.Graphics;
         g.DrawImage(landscape!,clip,clip,GraphicsUnit.Pixel);
-        g.SmoothingMode=SmoothingMode.AntiAlias;
-        g.TranslateTransform(origin.X,origin.Y);g.ScaleTransform(size/100,size/100);
-        using var leaf=new GraphicsPath();
-        leaf.AddBezier(-3,-3,-26,-2,-48,-2,-48,-19);
-        leaf.AddBezier(-48,-19,-48,-30,-41,-34,-34,-34);
-        leaf.AddBezier(-34,-34,-34,-41,-30,-48,-19,-48);
-        leaf.AddBezier(-19,-48,-2,-48,-2,-26,-3,-3);
-        using var color=new LinearGradientBrush(new Point(-45,-48),new Point(-3,-3),Color.White,tint);
-        for(int i=0;i<4;i++){
-            float t=motion&&!skipped?Math.Clamp((age.ElapsedMilliseconds-i*53)/465f,0,1):1;
-            float k=1-(1-t)*(1-t)*(1-t);
-            var state=g.Save();
-            g.RotateTransform(90*i-24*(1-k));
-            g.ScaleTransform(.22f+.78f*k,.22f+.78f*k);
-            g.FillPath(color,leaf);
-            g.Restore(state);
-        }
+        float t=motion&&!skipped?Math.Clamp(age.ElapsedMilliseconds/520f,0,1):1;
+        float ease=1-(1-t)*(1-t)*(1-t);
+        float side=size*(.7f+.3f*ease);
+        g.InterpolationMode=InterpolationMode.HighQualityBicubic;
+        g.PixelOffsetMode=PixelOffsetMode.HighQuality;
+        g.TranslateTransform(origin.X,origin.Y+size*.12f*(1-ease));
+        g.RotateTransform(-12*(1-ease));
+        g.DrawImage(mark,-side/2,-side/2,side,side);
         frame.Render(e.Graphics);
         FirstFrame?.Invoke();
         FirstFrame=null;
     }
     protected override void Dispose(bool disposing)
     {
-        if(disposing){tick.Dispose();landscape?.Dispose();}
+        if(disposing){tick.Dispose();mark.Dispose();landscape?.Dispose();}
         base.Dispose(disposing);
     }
 }

@@ -17,7 +17,7 @@ try {
     $files = @(git ls-tree -r --name-only $tree)
     if ($LASTEXITCODE -ne 0 -or $files -notcontains 'Avello.csproj') { throw 'Project is missing from the index.' }
     $unexpected = @($files | Where-Object {
-        $_ -notmatch '^(\.gitignore|\.gitattributes|LICENSE|global\.json|packages\.lock\.json|Avello\.csproj|[\w-]+\.(cs|md)|docs/[\w-]+\.md|docs/images/[\w-]+\.jpg|licenses/[\w-]+\.txt|scripts/[\w-]+\.ps1|ui/[\w-]+\.(css|js|html|jpg|ico|ttf|txt)|filters/(build\.cjs|easylist\.txt|ruadlist\.txt|hide\.css|NOTICE\.md|rules\.gz|summary\.json))$'
+        $_ -notmatch '^(\.gitignore|\.gitattributes|LICENSE|global\.json|packages\.lock\.json|Avello\.csproj|[\w-]+\.(cs|md)|docs/[\w-]+\.md|docs/images/[\w-]+\.jpg|licenses/[\w-]+\.txt|scripts/[\w-]+\.ps1|ui/[\w-]+\.(css|js|html|jpg|png|svg|ico|ttf|txt)|filters/(build\.cjs|easylist\.txt|ruadlist\.txt|hide\.css|NOTICE\.md|rules\.gz|summary\.json))$'
     })
     if ($unexpected.Count) { throw ("Review unexpected files: " + ($unexpected -join ', ')) }
     [void](New-Item -ItemType Directory -Path $work)

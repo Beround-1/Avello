@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512">
+<defs>
+<linearGradient id="arc" x1="0" y1="0" x2=".72" y2="1"><stop stop-color="#91fcff"/><stop offset=".45" stop-color="#518eff"/><stop offset="1" stop-color="#6930ed"/></linearGradient>
+<linearGradient id="rise" x1=".83" y1="0" x2=".25" y2="1"><stop stop-color="#a3fff4"/><stop offset=".46" stop-color="#31e8ef"/><stop offset="1" stop-color="#1787ff"/></linearGradient>
+<linearGradient id="wing" x1=".12" y1=".72" x2=".9" y2=".4"><stop stop-color="#f0bcff"/><stop offset=".54" stop-color="#b38aff"/><stop offset="1" stop-color="#8356ff"/></linearGradient>
+</defs>
+<path fill="url(#arc)" d="M39 15C44 4 56 4 61 15L96 84Q99 91 91 91H78Q72 91 69 84L44 30Z"/>
+<path fill="url(#rise)" d="M4 84L39 15C44 4 56 4 61 15C56 12 53 18 50 25L26 80Q21 91 11 91H8Q1 91 4 84Z"/>
+<path fill="url(#wing)" d="M33 89C45 68 59 57 74 56C81 56 84 59 87 65L96 84Q99 91 91 91H78C68 91 64 73 33 89Z"/>
+</svg>

@@ -26,20 +26,11 @@ h1{font-family:var(--letter),sans-serif;font-weight:700;font-size:clamp(48px,4.6
 #clock time{font-weight:550;letter-spacing:-.04em}
 #clock span{padding-left:12px}
 .brand svg,h1 svg{overflow:visible}
-h1 svg g{transform-origin:50px 50px;--dx:-7px;--dy:-7px}
-h1 svg g:nth-child(2){--dx:7px;animation-delay:45ms}
-h1 svg g:nth-child(3){--dx:7px;--dy:7px;animation-delay:90ms}
-h1 svg g:nth-child(4){--dy:7px;animation-delay:135ms}
-@keyframes unfold{
- 0%,100%{transform:none}
- 22%{transform:scale(.88)}
- 52%{transform:translate(var(--dx),var(--dy)) scale(1.09)}
- 80%{transform:scale(.97)}
-}
+@keyframes liftMark{0%,100%{transform:none}35%{transform:translateY(-5px) rotate(-6deg)}70%{transform:translateY(1px) rotate(2deg)}}
 @keyframes letterlift{0%,100%{transform:none}40%{transform:translateY(-3px)}}
 @keyframes buoy{0%,100%{transform:none}35%{transform:scale(.82,1.14) translateY(-2px)}65%{transform:scale(1.12,.91)}}
 @media(prefers-reduced-motion:no-preference){
- body:not(.still) h1:hover g{animation-name:unfold;animation-duration:620ms;animation-timing-function:cubic-bezier(.3,0,.2,1)}
+ body:not(.still) h1:hover svg{animation-name:liftMark;animation-duration:620ms;animation-timing-function:cubic-bezier(.3,0,.2,1)}
  body:not(.still) h1:hover span{animation:letterlift .55s .12s}
  body:not(.still) .brand:hover svg{animation:buoy .52s}
  body:not(.still) .tile:hover svg{animation:letterlift .38s}
